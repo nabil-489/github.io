@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Halaman Latihan Pertama Saya</title>
+
+  <style>
+    /* ===== BAGIAN CSS: mengatur tampilan ===== */
+
+    /* Reset dasar supaya tampilan konsisten di semua browser */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #6a5cff, #ff6ac1);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      color: #777;
+      margin-bottom: 24px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2px solid #eee;
+      border-radius: 8px;
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      background: #6a5cff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #5647d9;
+    }
+
+    #hasil {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+      min-height: 24px;
+    }
+
+    .counter-box {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+
+    .counter-number {
+      font-size: 36px;
+      font-weight: bold;
+      color: #6a5cff;
+      margin: 10px 0;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== BAGIAN HTML: struktur/isi halaman ===== -->
+  <div class="card">
+    <h1>Halo, Selamat Datang! 👋</h1>
+    <p class="subtitle">Ini halaman latihan HTML + CSS + JavaScript pertamaku</p>
+
+    <!-- Bagian input nama, akan dipakai oleh JavaScript -->
+    <input type="text" id="namaInput" placeholder="Tulis namamu di sini...">
+    <button onclick="sapaPengguna()">Sapa Saya</button>
+    <div id="hasil"></div>
+
+    <!-- Bagian counter sederhana -->
+    <div class="counter-box">
+      <p>Contoh Counter Interaktif</p>
+      <div class="counter-number" id="angka">0</div>
+      <div class="btn-row">
+        <button onclick="ubahAngka(-1)">- Kurang</button>
+        <button onclick="ubahAngka(1)">+ Tambah</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== BAGIAN JAVASCRIPT: membuat halaman jadi interaktif =====
+
+    // Fungsi 1: mengambil nilai input, lalu menampilkan sapaan
+    function sapaPengguna() {
+      // document.getElementById mencari elemen HTML berdasarkan id-nya
+      const nama = document.getElementById('namaInput').value;
+      const hasilDiv = document.getElementById('hasil');
+
+      if (nama.trim() === '') {
+        hasilDiv.textContent = 'Eits, tulis nama dulu dong! 😄';
+      } else {
+        hasilDiv.textContent = 'Halo, ' + nama + '! Senang bertemu denganmu 🎉';
+      }
+    }
+
+    // Fungsi 2: counter yang bisa nambah/kurang
+    let angka = 0; // variabel untuk menyimpan nilai counter
+
+    function ubahAngka(perubahan) {
+      angka = angka + perubahan;
+      // Mengubah tampilan angka di HTML
+      document.getElementById('angka').textContent = angka;
+    }
+  </script>
+
+</body>
+</html>
